@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanks — PingClinic239</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-nav="flow" data-title="You're all set" data-back="index.html">
+<header id="site-header"></header>
+
+<main class="container screen">
+  <section id="thanks-diagnosis" class="card blueprint elev-md stack mt-6" style="display:none;">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <p class="card-kicker mb-0">Payment received</p>
+    <h2>We'll reach out at your booked time</h2>
+    <p class="card-body">We'll contact you by phone or Discord around your chosen slot — avg response 8 min. You'll get an email with a link to your case; bookmark it, it'll show your written diagnosis once it's ready.</p>
+    <a class="btn btn-primary btn-block" href="index.html">Back to home</a>
+  </section>
+
+  <section id="thanks-coaching" class="card blueprint elev-md stack mt-6" style="display:none;">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <p class="card-kicker mb-0">Request sent</p>
+    <h2>We'll follow up to confirm your coaching rate</h2>
+    <p class="card-body">Since coaching rates vary by game, session length and skill level, nothing has been charged yet. We'll reach out shortly to confirm a rate and get you booked.</p>
+    <a class="btn btn-primary btn-block" href="index.html">Back to home</a>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/icons.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  document.getElementById(params.get('type') === 'coaching' ? 'thanks-coaching' : 'thanks-diagnosis').style.display = '';
+</script>
+</body>
+</html>

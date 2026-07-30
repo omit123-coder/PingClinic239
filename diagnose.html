@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a diagnosis — PingClinic239</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-nav="flow" data-title="Show us the problem" data-back="index.html" id="diagnose-body">
+<header id="site-header"></header>
+
+<main class="container screen" style="padding-bottom:96px;">
+
+  <!-- STEP: upload -->
+  <section id="step-upload" class="stack-lg mt-4">
+    <p class="text-muted" style="font-size:13px;">Add a screenshot, clip or overlay of the problem — a ping graph, an FPS overlay, a Task Manager shot, a clip of the stutter. At least one file.</p>
+
+    <div class="card blueprint stack" style="align-items:center;text-align:center;padding:var(--space-6);">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <i class="icon icon-lg" data-icon="upload-cloud"></i>
+      <div class="row mt-2" style="gap:var(--space-2);flex-wrap:wrap;justify-content:center;">
+        <button type="button" class="btn btn-secondary" data-add-kind="Screenshot">Screenshot</button>
+        <button type="button" class="btn btn-secondary" data-add-kind="Clip">Clip</button>
+        <button type="button" class="btn btn-secondary" data-add-kind="Overlay">Overlay</button>
+      </div>
+      <input id="file-input" type="file" accept="image/jpeg,image/png,video/mp4,video/quicktime" multiple hidden>
+    </div>
+
+    <div id="upload-list" class="stack"></div>
+    <p id="upload-error" class="text-muted" style="font-size:12px;color:#e0a; display:none;"></p>
+  </section>
+
+  <!-- STEP: questionnaire -->
+  <section id="step-questionnaire" class="stack-lg mt-4" style="display:none;">
+    <div class="progress">
+      <div class="progress-seg" data-seg="0"></div>
+      <div class="progress-seg" data-seg="1"></div>
+      <div class="progress-seg" data-seg="2"></div>
+    </div>
+
+    <div id="q-step-0" class="stack-lg">
+      <h3>Platform &amp; game</h3>
+      <div class="seg" role="radiogroup" aria-label="Platform">
+        <label class="seg-opt"><input type="radio" name="platform" value="PC" checked>PC</label>
+        <label class="seg-opt"><input type="radio" name="platform" value="Console">Console</label>
+      </div>
+      <div class="field"><label for="q-game">Game</label><input class="input" id="q-game" placeholder="e.g. Valorant, Warzone"></div>
+      <div class="field"><label for="q-isp">Internet provider (ISP)</label><input class="input" id="q-isp" placeholder="e.g. Comcast, Spectrum"></div>
+    </div>
+
+    <div id="q-step-1" class="stack-lg" style="display:none;">
+      <h3>Your gear</h3>
+      <div class="field"><label for="q-router">Router model</label><input class="input" id="q-router" placeholder="e.g. Netgear Nighthawk AX12"></div>
+      <div class="field"><label id="q-specs-label" for="q-specs">PC specs (GPU / CPU / RAM)</label><input class="input" id="q-specs" placeholder="e.g. RTX 3070, Ryzen 5600X, 16GB"></div>
+      <div class="row" style="gap:var(--space-4);">
+        <label class="radio"><input type="radio" name="connection" value="wifi" checked><span class="dot"></span>Wi-Fi</label>
+        <label class="radio"><input type="radio" name="connection" value="ethernet"><span class="dot"></span>Ethernet</label>
+      </div>
+    </div>
+
+    <div id="q-step-2" class="stack-lg" style="display:none;">
+      <h3>Symptoms</h3>
+      <div class="chip-group" id="symptom-chips">
+        <button type="button" class="chip" data-symptom="FPS drops / stutter">FPS drops / stutter</button>
+        <button type="button" class="chip" data-symptom="Ping spikes">Ping spikes</button>
+        <button type="button" class="chip" data-symptom="Rubber-banding">Rubber-banding</button>
+        <button type="button" class="chip" data-symptom="Random disconnects">Random disconnects</button>
+        <button type="button" class="chip" data-symptom="Input lag">Input lag</button>
+      </div>
+    </div>
+
+    <div class="row" style="gap:var(--space-2);">
+      <button type="button" id="q-back" class="btn btn-secondary" style="flex:1;">Back</button>
+      <button type="button" id="q-next" class="btn btn-primary" style="flex:1;">Next</button>
+    </div>
+  </section>
+
+  <!-- STEP: booking -->
+  <section id="step-booking" class="stack-lg mt-4" style="display:none;">
+    <div class="seg" role="radiogroup" aria-label="Session type">
+      <label class="seg-opt"><input type="radio" name="sessionType" value="diagnosis" checked>Diagnosis</label>
+      <label class="seg-opt"><input type="radio" name="sessionType" value="coaching">Coaching</label>
+    </div>
+
+    <div id="price-card-diagnosis" class="card blueprint stack">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p class="card-kicker mb-0">Flat consulting fee</p>
+      <h2 style="color:var(--color-accent-emphasis);">$55</h2>
+      <p class="card-body">One flat price to find out what's actually wrong. Want it fixed too? That's an optional $100/hr add-on. Turns out to be a quick one-setting fix? We credit $50 back to your card.</p>
+    </div>
+    <div id="price-card-coaching" class="card blueprint stack" style="display:none;">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p class="card-kicker mb-0">Coaching</p>
+      <h3>Rates vary</h3>
+      <p class="card-body">Starting at $50/hr — depends on the game, session length, and your current skill level. We'll confirm your rate before starting.</p>
+    </div>
+
+    <div id="response-chip" class="row">
+      <span class="tag tag-accent"><i class="icon icon-sm" data-icon="clock" style="margin-right:5px;"></i>Avg response: 8 min</span>
+    </div>
+
+    <div id="when-diagnosis">
+      <h6 class="text-muted">When</h6>
+      <div id="slot-list" class="stack mt-2">
+        <label class="card row" style="cursor:pointer;"><input type="radio" name="slot" value="now" checked style="margin-right:8px;">Right now</label>
+        <label class="card row" style="cursor:pointer;"><input type="radio" name="slot" value="15m" style="margin-right:8px;">In 15 minutes</label>
+        <label class="card row" style="cursor:pointer;"><input type="radio" name="slot" value="1h" style="margin-right:8px;">In 1 hour</label>
+        <label class="card row" style="cursor:pointer;"><input type="radio" name="slot" value="tomorrow_6pm" style="margin-right:8px;">Tomorrow, 6:00 PM</label>
+      </div>
+    </div>
+
+    <div id="when-coaching" style="display:none;">
+      <h6 class="text-muted">When</h6>
+      <p class="text-muted" style="font-size:12px;">Pick a day and a time that works — we'll confirm it back with you.</p>
+      <div class="row mt-2" style="gap:var(--space-3);flex-wrap:wrap;">
+        <div class="field" style="flex:1;min-width:160px;">
+          <label for="coach-date">Date</label>
+          <input class="input" id="coach-date" type="date">
+        </div>
+        <div class="field" style="flex:1;min-width:160px;">
+          <label for="coach-time">Time</label>
+          <select class="input" id="coach-time">
+            <option value="09:00">9:00 AM</option>
+            <option value="10:00">10:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="12:00">12:00 PM</option>
+            <option value="13:00">1:00 PM</option>
+            <option value="14:00">2:00 PM</option>
+            <option value="15:00">3:00 PM</option>
+            <option value="16:00">4:00 PM</option>
+            <option value="17:00">5:00 PM</option>
+            <option value="18:00" selected>6:00 PM</option>
+            <option value="19:00">7:00 PM</option>
+            <option value="20:00">8:00 PM</option>
+            <option value="21:00">9:00 PM</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="field"><label for="b-name">Name</label><input class="input" id="b-name" placeholder="Your name"></div>
+      <div class="field"><label for="b-email">Email</label><input class="input" id="b-email" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="b-contact">Phone or Discord handle</label><input class="input" id="b-contact" placeholder="We'll reach out here for your call"></div>
+    </div>
+
+    <button type="button" id="booking-submit" class="btn btn-primary btn-block">Start call — $55 flat</button>
+    <p id="booking-error" class="text-muted" style="font-size:12px;color:#e0a;display:none;"></p>
+  </section>
+
+</main>
+
+<div id="sticky-cta" class="container" style="position:fixed;left:0;right:0;bottom:0;background:var(--color-bg);border-top:1px solid var(--color-divider);padding:var(--space-3) var(--space-4);">
+  <button type="button" id="continue-btn" class="btn btn-primary btn-block" disabled>Continue</button>
+</div>
+
+<script src="js/icons.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/recent.js" defer></script>
+<script src="js/diagnose.js" defer></script>
+</body>
+</html>

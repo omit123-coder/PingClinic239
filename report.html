@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your diagnosis — PingClinic239</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-nav="flow" data-title="Your diagnosis" data-back="index.html">
+<header id="site-header"></header>
+
+<main class="container screen">
+  <div id="report-loading" class="text-muted mt-6" style="font-size:13px;">Loading your case…</div>
+
+  <div id="report-error" class="card blueprint stack mt-6" style="display:none;">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <p class="card-title">Can't find that case</p>
+    <p class="card-body">Check the link from your booking confirmation email, or start a new diagnosis.</p>
+    <a class="btn btn-primary btn-block" href="diagnose.html">Start a diagnosis</a>
+  </div>
+
+  <div id="report-pending" class="card blueprint elev-sm stack mt-6" style="display:none;">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <p class="card-kicker mb-0">Still reviewing</p>
+    <h3>Your diagnosis is on its way</h3>
+    <p class="card-body">We're reviewing your files and setup answers. You'll get an email as soon as your written diagnosis is ready — avg response 8 min once your call is underway.</p>
+  </div>
+
+  <div id="report-ready" class="stack-lg mt-6" style="display:none;">
+    <section class="card blueprint elev-md stack">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p class="card-kicker mb-0">Primary cause</p>
+      <div class="row" style="justify-content:space-between;align-items:baseline;">
+        <h2 id="r-cause" style="color:var(--color-accent-emphasis);">—</h2>
+        <span id="r-severity" class="tag tag-outline"></span>
+      </div>
+      <p class="card-body">Based on your clip, ping graph and setup answers.</p>
+    </section>
+
+    <section>
+      <h6 class="text-muted">Confidence split</h6>
+      <div class="confidence-bar mt-2">
+        <span id="bar-network" style="width:0%;"></span><span id="bar-hardware" style="width:0%;"></span><span id="bar-software" style="width:0%;"></span>
+      </div>
+      <div class="confidence-legend mt-2">
+        <span><span class="swatch c1"></span>Network <span id="pct-network">0%</span></span>
+        <span><span class="swatch c2"></span>Hardware <span id="pct-hardware">0%</span></span>
+        <span><span class="swatch c3"></span>Software <span id="pct-software">0%</span></span>
+      </div>
+    </section>
+
+    <section>
+      <h6 class="text-muted">What we found</h6>
+      <div id="findings-list" class="stack mt-2"></div>
+    </section>
+
+    <div class="row" style="gap:var(--space-2);">
+      <a class="btn btn-secondary" style="flex:1;" href="mailto:hello@pingclinic239.gg">Contact us</a>
+      <a class="btn btn-primary" style="flex:1;" href="diagnose.html#booking">Book a call</a>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/icons.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/recent.js" defer></script>
+<script src="js/report.js" defer></script>
+</body>
+</html>

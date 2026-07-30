@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Case — PingClinic239 Admin</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-nav="flow" data-title="Case detail" data-back="index.html">
+<header id="site-header"></header>
+
+<main class="container-wide screen">
+  <div id="case-loading" class="text-muted mt-4">Loading…</div>
+
+  <div id="case-detail" class="stack-lg mt-4" style="display:none;">
+    <section class="card stack">
+      <p class="card-title" id="c-name">—</p>
+      <div class="text-muted" style="font-size:13px;">
+        <span id="c-email"></span> &middot; <span id="c-contact"></span> &middot; slot: <span id="c-slot"></span>
+      </div>
+      <div class="row mt-2" style="gap:var(--space-3);flex-wrap:wrap;font-size:13px;">
+        <span>Platform: <strong id="c-platform">—</strong></span>
+        <span>Game: <strong id="c-game">—</strong></span>
+        <span>ISP: <strong id="c-isp">—</strong></span>
+        <span>Router: <strong id="c-router">—</strong></span>
+        <span>Specs: <strong id="c-specs">—</strong></span>
+        <span>Connection: <strong id="c-connection">—</strong></span>
+      </div>
+      <div class="mt-2"><span class="text-muted" style="font-size:12px;">Symptoms:</span> <span id="c-symptoms"></span></div>
+      <div class="mt-2">
+        <span class="text-muted" style="font-size:12px;">Files:</span>
+        <div id="c-files" class="stack mt-1"></div>
+      </div>
+    </section>
+
+    <section class="card blueprint stack">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p class="card-title">Author diagnosis</p>
+
+      <div class="field"><label for="f-cause">Primary cause</label>
+        <select class="input" id="f-cause">
+          <option value="Network">Network</option>
+          <option value="Hardware">Hardware</option>
+          <option value="Software">Software</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-severity">Severity</label>
+        <select class="input" id="f-severity">
+          <option>Low</option><option>Medium</option><option>High</option>
+        </select>
+      </div>
+
+      <div class="row" style="gap:var(--space-3);">
+        <div class="field" style="flex:1;"><label for="f-conf-network">Network %</label><input class="input" id="f-conf-network" type="number" min="0" max="100" value="0"></div>
+        <div class="field" style="flex:1;"><label for="f-conf-hardware">Hardware %</label><input class="input" id="f-conf-hardware" type="number" min="0" max="100" value="0"></div>
+        <div class="field" style="flex:1;"><label for="f-conf-software">Software %</label><input class="input" id="f-conf-software" type="number" min="0" max="100" value="0"></div>
+      </div>
+
+      <div>
+        <label style="display:block;font-size:12px;margin-bottom:5px;color:var(--color-text-muted);">Findings</label>
+        <div id="findings-editor" class="stack"></div>
+        <button type="button" id="add-finding" class="btn btn-secondary mt-2">+ Add finding</button>
+      </div>
+
+      <div class="row mt-4" style="gap:var(--space-2);">
+        <button type="button" id="save-draft" class="btn btn-secondary" style="flex:1;">Save draft</button>
+        <button type="button" id="mark-delivered" class="btn btn-primary" style="flex:1;">Mark delivered &amp; notify client</button>
+      </div>
+      <p id="save-status" class="text-muted" style="font-size:12px;"></p>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/icons.js" defer></script>
+<script src="../js/nav.js" defer></script>
+<script src="../js/admin.js" defer></script>
+</body>
+</html>

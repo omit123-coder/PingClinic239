@@ -1,0 +1,22 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# report.html and admin/case.html are linked directly with query strings
+# (?case=&token=, ?id=) so no path-based redirects are needed for them.
+
+# /api/upload is served directly by netlify/edge-functions/upload.ts via its
+# own `export const config = { path: "/api/upload" }` — no redirect needed here.
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

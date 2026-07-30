@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — PingClinic239</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-nav="flow" data-title="Admin" data-back="../index.html">
+<header id="site-header"></header>
+
+<main class="container-wide screen">
+
+  <section id="login-section" class="card blueprint stack" style="max-width:360px;margin:var(--space-8) auto;">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <p class="card-title">Admin login</p>
+    <div class="field"><label for="admin-password">Password</label><input class="input" id="admin-password" type="password"></div>
+    <button type="button" id="admin-login-btn" class="btn btn-primary btn-block">Log in</button>
+    <p id="login-error" class="text-muted" style="font-size:12px;color:#e0a;display:none;"></p>
+  </section>
+
+  <section id="cases-section" style="display:none;">
+    <h1 class="mt-4">Cases</h1>
+    <table class="table mt-4">
+      <thead><tr><th>Created</th><th>Type</th><th>Name</th><th>Game</th><th>Status</th><th></th></tr></thead>
+      <tbody id="cases-tbody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="../js/icons.js" defer></script>
+<script src="../js/nav.js" defer></script>
+<script src="../js/admin.js" defer></script>
+</body>
+</html>

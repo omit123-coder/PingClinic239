@@ -1,0 +1,67 @@
+/* PingClinic239 design tokens — v2: dark mode kept, but moved away from the flat
+   steel-blue-on-black "blueprint wireframe" look toward filled, rounded
+   surfaces and a broader multi-hue accent palette (blue/purple/teal),
+   color-coded by diagnosis category (Network/Hardware/Software). */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap');
+
+:root {
+  /* Ground */
+  --color-bg: #14161c;
+  --color-surface: #1f2430;
+  --color-surface-2: #272e3c;
+  --color-text: #f2f4f8;
+  --color-text-muted: #9aa3b4;
+  --color-text-tertiary: #6b7382;
+  --color-divider: rgba(255, 255, 255, 0.08);
+
+  /* Primary accent — vivid blue (Network) */
+  --color-accent: #4f8cff;
+  --color-accent-emphasis: #8fb8ff;
+  --color-accent-600: #3d74e0; /* hover */
+  --color-accent-700: #2f5fc0; /* active/pressed */
+  --color-accent-100: rgba(79, 140, 255, 0.16);
+  --color-accent-800: #cfe0ff;
+
+  /* Secondary accent — purple (Hardware) */
+  --color-accent-2: #a78bfa;
+  --color-accent-2-100: rgba(167, 139, 250, 0.16);
+  --color-accent-2-800: #e4d9ff;
+
+  /* Tertiary accent — teal (Software) */
+  --color-teal: #2dd4bf;
+  --color-teal-100: rgba(45, 212, 191, 0.16);
+  --color-teal-800: #c6fff5;
+
+  /* Severity */
+  --color-severity-low: #2dd4bf;
+  --color-severity-medium: #fbbf24;
+  --color-severity-high: #fb7185;
+
+  /* Confidence-bar fills, matches category color-coding */
+  --color-confidence-1: var(--color-accent);
+  --color-confidence-2: var(--color-accent-2);
+  --color-confidence-3: var(--color-teal);
+
+  --color-neutral-100: rgba(255, 255, 255, 0.08);
+  --color-neutral-800: #d7dbe3;
+
+  --font-heading: "Barlow Condensed", system-ui, sans-serif;
+  --font-heading-weight: 600;
+  --font-body: "Barlow", system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 3px color-mix(in srgb, #000 40%, transparent);
+  --shadow-md: 0 6px 20px color-mix(in srgb, #000 45%, transparent);
+  --shadow-lg: 0 16px 40px color-mix(in srgb, #000 55%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent), 0 8px 28px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
